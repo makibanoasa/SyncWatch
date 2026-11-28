@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:host {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Hiragino Sans', 'Meiryo', sans-serif;
+  pointer-events: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* オーバーレイ弾幕の横スクロールアニメーション（GPUアクセラレーション対応） */
+@keyframes syncwatch-danmaku {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-120vw, 0, 0);
+  }
+}
+
+.syncwatch-danmaku-item {
+  position: absolute;
+  right: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  text-shadow:
+    -1.5px -1.5px 0 rgba(0, 0, 0, 0.85),
+    1.5px -1.5px 0 rgba(0, 0, 0, 0.85),
+    -1.5px 1.5px 0 rgba(0, 0, 0, 0.85),
+    1.5px 1.5px 0 rgba(0, 0, 0, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.75);
+  will-change: transform;
+  animation: syncwatch-danmaku 7.5s linear forwards;
+}

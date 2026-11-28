@@ -1,0 +1,18 @@
+{
+  "name": "syncwatch-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=@syncwatch/server",
+    "dev:ext": "npm run dev --workspace=@syncwatch/extension",
+    "build": "npm run build --workspace=@syncwatch/extension && npm run typecheck",
+    "zip": "npm run zip --workspace=@syncwatch/extension",
+    "typecheck": "npm run typecheck --workspace=@syncwatch/shared && npm run typecheck --workspace=@syncwatch/server && npm run typecheck --workspace=@syncwatch/extension"
+  },
+  "overrides": {
+    "esbuild": "^0.25.0"
+  }
+}
