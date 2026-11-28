@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS, loadUserSettings, saveUserSettings, type UserSettings
 export const App: React.FC = () => {
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [panelError, setPanelError] = useState<string | null>(null);
 
   useEffect(() => {
     void loadUserSettings().then(setSettings);
@@ -22,11 +23,13 @@ export const App: React.FC = () => {
   };
 
   const handleTogglePanel = async () => {
+    setPanelError(null);
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (tab?.id) {
-      await chrome.tabs.sendMessage(tab.id, { type: 'SYNCWATCH_TOGGLE_PANEL' }).catch(() => {
-        // 対象外ページの場合は何もしない
-      });
+    if (!tab?.id) return;
+    try {
+      await chrome.tabs.sendMessage(tab.id, { type: 'SYNCWATCH_TOGGLE_PANEL' });
+    } catch {
+      setPanelError('このタブでは未読込です。ページを再読み込み（F5）してお試しください。');
     }
   };
 
@@ -89,6 +92,8 @@ export const App: React.FC = () => {
           </button>
         </div>
       </form>
+
+      {panelError && <p className="text-[11px] text-amber-300 leading-snug">{panelError}</p>}
 
       <p className="text-[11px] text-slate-400 leading-relaxed">
         YouTube または Amazon Prime Video の再生ページを開くと、画面右上に SyncWatch ボタンが表示されます。

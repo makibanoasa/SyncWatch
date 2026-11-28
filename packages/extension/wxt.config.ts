@@ -11,7 +11,7 @@ export default defineConfig({
     version: '0.1.0',
     permissions: ['storage', 'activeTab'],
     host_permissions: [
-      'https://www.youtube.com/*',
+      'https://*.youtube.com/*',
       'https://www.amazon.co.jp/*',
       'https://www.amazon.com/*',
       'https://www.primevideo.com/*',
